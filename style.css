@@ -1,0 +1,91 @@
+body {
+  background: linear-gradient(120deg,#0d6efd,#000);
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar {
+  backdrop-filter: blur(10px);
+  background: rgba(0,0,0,0.6);
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero span { color: #ffdd57; }
+
+.section {
+  padding: 100px 0;
+}
+
+.glass {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+}
+
+.skill {
+  margin: 20px 0;
+}
+
+.bar {
+  background: #333;
+  height: 10px;
+  border-radius: 10px;
+}
+
+.progress {
+  height: 100%;
+  border-radius: 10px;
+  animation: load 2s forwards;
+}
+
+.c { width: 80%; background:#0d6efd; }
+.python { width: 85%; background:#ffc107; }
+.ml { width: 70%; background:#dc3545; }
+.web { width: 75%; background:#20c997; }
+.embed { width: 65%; background:#6f42c1; }
+
+@keyframes load {
+  from { width: 0; }
+}
+
+.project-card-3d {
+  background: rgba(255,255,255,0.12);
+  padding: 40px;
+  border-radius: 20px;
+  transition: 0.4s;
+}
+
+.project-card-3d:hover {
+  transform: scale(1.03);
+}
+
+#darkToggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  border: none;
+  padding: 10px;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+.dark {
+  background: #111;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #000;
+}
+
+
+
+

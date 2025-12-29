@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sachin | Portfolio</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Dark Mode Toggle -->
+<button id="darkToggle">🌙</button>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Sachin.dev</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container text-center animate__animated animate__fadeInDown">
+    <h1>Hi, I'm <span>Sachin</span></h1>
+    <h3 id="typing"></h3>
+    <p class="mt-3">
+      Computer Science Engineering Student passionate about
+      Software Development and Artificial Intelligence.
+    </p>
+
+    <a href="#contact" class="btn btn-primary me-2">Contact Me</a>
+    <a href="resume/Sachin_Resume.pdf" class="btn btn-outline-light" download>
+      Download Resume
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section glass animate-on-scroll">
+  <div class="container">
+    <h2 class="text-center mb-4">About Me</h2>
+
+    <p>
+      I am a Computer Science Engineering student at Bannari Amman Institute of Technology
+      with a strong interest in software development, artificial intelligence, and
+      machine learning. I enjoy understanding how systems work internally and applying
+      logical thinking to solve real-world problems.
+    </p>
+
+    <p>
+      I am particularly interested in building intelligent applications using machine
+      learning algorithms and exploring how data can be used to make meaningful decisions.
+      I continuously work on improving my programming skills in C and Python while also
+      learning modern web technologies.
+    </p>
+
+    <p>
+      As a learner, I believe in consistency and practical implementation. I actively seek
+      opportunities to apply theoretical concepts through projects and hands-on practice.
+      My goal is to grow as a skilled software engineer and contribute to innovative
+      technology-driven solutions.
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section animate-on-scroll">
+  <div class="container">
+    <h2 class="text-center mb-5">Skills</h2>
+
+    <div class="skill">
+      <span>C Programming</span>
+      <div class="bar"><div class="progress c"></div></div>
+    </div>
+
+    <div class="skill">
+      <span>Python</span>
+      <div class="bar"><div class="progress python"></div></div>
+    </div>
+
+    <div class="skill">
+      <span>Machine Learning</span>
+      <div class="bar"><div class="progress ml"></div></div>
+    </div>
+
+    <div class="skill">
+      <span>HTML & CSS</span>
+      <div class="bar"><div class="progress web"></div></div>
+    </div>
+
+    <div class="skill">
+      <span>Embedded C</span>
+      <div class="bar"><div class="progress embed"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section glass animate-on-scroll">
+  <div class="container">
+    <h2 class="text-center mb-5">Project</h2>
+
+    <div class="project-card-3d">
+      <div class="content">
+        <h4>Fake News Detection Using Machine Learning</h4>
+
+        <p>
+          This project focuses on identifying whether a given news article is
+          real or fake using machine learning techniques. The system takes user-
+          provided news content as input, processes the text, and analyzes it
+          using natural language processing methods.
+        </p>
+
+        <p>
+          A machine learning model was trained using labeled datasets containing
+          both genuine and fake news articles. The Passive Aggressive Algorithm
+          was used due to its efficiency in handling large-scale text data.
+        </p>
+
+        <p>
+          The final system helps reduce the spread of misinformation on social
+          media platforms and supports users in verifying the authenticity of
+          online news content.
+        </p>
+
+        <p>
+          <strong>Technologies Used:</strong><br>
+          Python, Machine Learning, Scikit-learn, Pandas, NLP,
+          Passive Aggressive Algorithm
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container text-center">
+    <h2>Contact</h2>
+    <p>📧 sachinselvaraj08@gmail.com</p>
+    <p>📞 +91 9345779298</p>
+    <p>📍 Gobichettipalayam, Tamil Nadu, India</p>
+  </div>
+</section>
+
+<footer>© 2025 Sachin | Portfolio</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Typing effect
+const texts = ["CSE Student", "AI / ML Enthusiast", "Aspiring Software Developer"];
+let t = 0, c = 0;
+const typing = document.getElementById("typing");
+
+function type() {
+  if (c < texts[t].length) {
+    typing.innerHTML += texts[t][c++];
+    setTimeout(type, 100);
+  } else {
+    setTimeout(erase, 2000);
+  }
+}
+function erase() {
+  if (c > 0) {
+    typing.innerHTML = texts[t].substring(0, --c);
+    setTimeout(erase, 50);
+  } else {
+    t = (t + 1) % texts.length;
+    setTimeout(type, 500);
+  }
+}
+type();
+
+// Scroll animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add("animate__animated", "animate__fadeInUp");
+    }
+  });
+});
+document.querySelectorAll(".animate-on-scroll").forEach(el => observer.observe(el));
+
+// Dark mode
+document.getElementById("darkToggle").onclick = () => {
+  document.body.classList.toggle("dark");
+};
+</script>
+
+</body>
+</html>
+
+
+
